@@ -309,10 +309,7 @@ FlavoMine is released under the MIT License. Before formal release, third-party 
 
 Yunlong Liang
 
-GitHub: [@simonliangyl123](https://github.com/simonliangyl123)
-
-Email: simonliangyl123@gmail.com
-
+Email: liangyunlong@nwipb.cas.cn
 ## Roadmap
 
 - FlavoMine-Protein stable release
