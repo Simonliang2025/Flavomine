@@ -1,0 +1,11 @@
+query_id	FlavoProtein_score	predicted_enzyme_family	predicted_pathway_branch	family_assignment_confidence	best_ref_id	best_pident	best_qcov	best_scov	best_evalue	best_bitscore
+GeneCHS.t1	0.997	CHS	core_branch	High	REF_CHS	91.2	0.99	0.98	1e-120	420
+GeneCHI.t1	0.992	CHI	core_branch	High	REF_CHI	88.5	0.96	0.95	2e-90	310
+GeneF3H.t1	0.985	F3H	anthocyanin_branch	High	REF_F3H	82.1	0.94	0.92	3e-80	280
+GeneDFR.t1	0.981	DFR	anthocyanin_branch	High	REF_DFR	77.8	0.91	0.90	4e-70	250
+GeneANS.t1	0.979	ANS	anthocyanin_branch	Medium	REF_ANS	74.3	0.89	0.88	5e-65	230
+GeneUGT.t1	0.999	UGT	anthocyanin_branch	High	REF_UGT	83.4	1.00	0.99	1e-150	520
+GeneUGT.t2	0.956	UGT	flavonol_branch	Medium	REF_UGT2	68.2	0.86	0.84	2e-50	190
+GeneFLS.t1	0.973	FLS	flavonol_branch	High	REF_FLS	79.9	0.93	0.91	2e-75	260
+GeneOMT.t1	0.962	OMT	flavonol_branch	Medium	REF_OMT	70.5	0.87	0.85	8e-55	200
+GeneACYL.t1	0.951	ACYLTRANSFERASE	anthocyanin_branch	Medium	REF_ACYL	64.1	0.80	0.78	1e-40	160

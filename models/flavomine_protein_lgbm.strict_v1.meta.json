@@ -1,0 +1,49 @@
+{
+  "model_name": "FlavoMine-Protein strict enzyme classifier v1",
+  "model_file": "flavomine_protein_lgbm.strict_v1.joblib",
+  "embedding_model": "esm2_t30_150M_UR50D",
+  "embedding_layer": 30,
+  "embedding_pooling": "mean",
+  "task": "strict flavonoid biosynthetic and modifying enzyme prediction",
+  "positive_definition": "strict flavonoid biosynthetic and modifying enzymes",
+  "excluded_positive_types": [
+    "transcription factors",
+    "transporters",
+    "signaling proteins",
+    "broad regulators",
+    "auxiliary flavonoid-associated proteins"
+  ],
+  "score_interpretation": {
+    "high_confidence": "score >= 0.90",
+    "medium_confidence": "0.50 <= score < 0.90",
+    "low_confidence": "0.20 <= score < 0.50",
+    "unlikely": "score < 0.20"
+  },
+  "training_samples": {
+    "total": 25048,
+    "positive": 9511,
+    "negative": 15537
+  },
+  "internal_cv_metrics": {
+    "n_total": 25048,
+    "positive": 9511,
+    "negative": 15537,
+    "AUROC": 0.999509827298137,
+    "AUPRC": 0.9992550151995391,
+    "accuracy": 0.9918955605237944,
+    "precision": 0.9859051994153268,
+    "recall": 0.9928503837661655,
+    "F1": 0.9893656032269894,
+    "MCC": 0.9828346269564239,
+    "confusion_matrix": [
+      [
+        15402,
+        135
+      ],
+      [
+        68,
+        9443
+      ]
+    ]
+  }
+}

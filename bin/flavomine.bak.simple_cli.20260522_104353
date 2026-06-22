@@ -1,0 +1,123 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+
+import argparse
+import sys
+
+
+def main():
+    parser = argparse.ArgumentParser(
+        prog="flavomine",
+        description="FlavoMine: PLM-based flavonoid enzyme candidate discovery and family assignment."
+    )
+
+    subparsers = parser.add_subparsers(dest="command")
+
+    # ------------------------------------------------------------
+    # protein
+    # ------------------------------------------------------------
+    p_protein = subparsers.add_parser(
+        "protein",
+        help="Predict flavonoid enzyme candidates from protein FASTA."
+    )
+
+    p_protein.add_argument("--fasta", required=True)
+    p_protein.add_argument("--outdir", required=True)
+    p_protein.add_argument("--model", default=None)
+    p_protein.add_argument("--embedding", default=None)
+    p_protein.add_argument("--esm-model", choices=["esm2_t12_35M", "esm2_t30_150M"], default="esm2_t30_150M")
+    p_protein.add_argument("--batch-size", type=int, default=1)
+    p_protein.add_argument("--max-len", type=int, default=1022)
+    p_protein.add_argument("--device", choices=["auto", "cpu", "cuda"], default="auto")
+    p_protein.add_argument("--threshold", type=float, default=0.95)
+
+    # ------------------------------------------------------------
+    # build-family-reference
+    # ------------------------------------------------------------
+    p_ref = subparsers.add_parser(
+        "build-family-reference",
+        help="Build curated positive family reference and optional DIAMOND database."
+    )
+
+    p_ref.add_argument("--train-fasta", required=True)
+    p_ref.add_argument("--labels", required=True)
+    p_ref.add_argument("--outdir", required=True)
+    p_ref.add_argument("--make-diamond-db", action="store_true")
+    p_ref.add_argument("--diamond", default="diamond")
+
+    # ------------------------------------------------------------
+    # assign-family
+    # ------------------------------------------------------------
+    p_assign = subparsers.add_parser(
+        "assign-family",
+        help="Assign enzyme family/pathway branch to FlavoMine candidates using DIAMOND best hits."
+    )
+
+    p_assign.add_argument("--fasta", required=True)
+    p_assign.add_argument("--pred", required=True)
+    p_assign.add_argument("--outdir", required=True)
+    p_assign.add_argument("--family-db", default=None)
+    p_assign.add_argument("--ref-meta", default=None)
+    p_assign.add_argument("--threshold", type=float, default=0.95)
+    p_assign.add_argument("--threads", type=int, default=8)
+    p_assign.add_argument("--diamond", default="diamond")
+    p_assign.add_argument("--evalue", default="1e-5")
+    p_assign.add_argument("--max-target-seqs", type=int, default=5)
+    p_assign.add_argument("--min-pident-high", type=float, default=50)
+    p_assign.add_argument("--min-qcov-high", type=float, default=0.50)
+
+    args = parser.parse_args()
+
+    if args.command is None:
+        parser.print_help()
+        sys.exit(0)
+
+    if args.command == "protein":
+        from flavomine.protein import run_prediction
+        run_prediction(args)
+
+    elif args.command == "build-family-reference":
+        from flavomine.build_family_reference import main as build_ref_main
+        sys.argv = [
+            "flavomine build-family-reference",
+            "--train-fasta", args.train_fasta,
+            "--labels", args.labels,
+            "--outdir", args.outdir,
+        ]
+
+        if args.make_diamond_db:
+            sys.argv.append("--make-diamond-db")
+
+        sys.argv.extend(["--diamond", args.diamond])
+        build_ref_main()
+
+    elif args.command == "assign-family":
+        from flavomine.assign_family import main as assign_family_main
+
+        sys.argv = [
+            "flavomine assign-family",
+            "--fasta", args.fasta,
+            "--pred", args.pred,
+            "--outdir", args.outdir,
+            "--threshold", str(args.threshold),
+            "--threads", str(args.threads),
+            "--diamond", args.diamond,
+            "--evalue", str(args.evalue),
+            "--max-target-seqs", str(args.max_target_seqs),
+        ]
+
+        if args.family_db is not None:
+            sys.argv.extend(["--family-db", args.family_db])
+
+        if args.ref_meta is not None:
+            sys.argv.extend(["--ref-meta", args.ref_meta])
+
+        assign_family_main()
+
+    else:
+        parser.print_help()
+        sys.exit(1)
+
+
+if __name__ == "__main__":
+    main()

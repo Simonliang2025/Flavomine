@@ -1,0 +1,18 @@
+name: flavomine
+channels:
+  - conda-forge
+  - bioconda
+dependencies:
+  - python=3.10
+  - pip
+  - diamond
+  - numpy
+  - pandas
+  - scikit-learn
+  - lightgbm
+  - joblib
+  - matplotlib
+  - pytorch
+  - pytest
+  - pip:
+      - fair-esm

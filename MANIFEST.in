@@ -1,0 +1,6 @@
+recursive-include flavomine *.py
+recursive-include models *
+recursive-include examples *.faa *.tsv
+include README.md
+include LICENSE
+include environment.yml

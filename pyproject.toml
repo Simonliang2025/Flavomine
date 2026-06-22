@@ -1,0 +1,69 @@
+[build-system]
+requires = ["setuptools>=64", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "flavomine"
+version = "0.1.0"
+description = "A protein-language-model-based toolkit for prioritizing plant flavonoid enzyme candidates."
+readme = "README.md"
+requires-python = ">=3.9"
+license = {text = "MIT"}
+authors = [
+  {name = "Yunlong Liang", email = "simonliangyl123@gmail.com"}
+]
+keywords = [
+  "flavonoid",
+  "plant genomics",
+  "protein language model",
+  "ESM",
+  "LightGBM",
+  "UGT",
+  "bioinformatics"
+]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: POSIX :: Linux",
+  "Topic :: Scientific/Engineering :: Bio-Informatics"
+]
+dependencies = [
+  "numpy",
+  "pandas",
+  "scikit-learn",
+  "lightgbm",
+  "joblib",
+  "torch",
+  "fair-esm",
+  "matplotlib"
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest"
+]
+
+[project.scripts]
+flavomine = "flavomine.cli:main"
+
+[tool.setuptools]
+packages = ["flavomine", "flavomine.utils"]
+
+[tool.setuptools.data-files]
+"models" = [
+  "models/flavomine_protein_lgbm.strict_v1.joblib",
+  "models/flavomine_protein_lgbm.strict_v1.meta.json",
+  "models/flavomine_protein_final_training_cv_predictions.tsv"
+]
+"models/family_reference" = [
+  "models/family_reference/flavomine_positive_family_reference.faa",
+  "models/family_reference/flavomine_positive_family_reference.metadata.tsv",
+  "models/family_reference/flavomine_positive_family_reference.dmnd"
+]
+"examples" = [
+  "examples/test_20.protein.faa",
+  "examples/test_20.negative.protein.faa",
+  "examples/plot_example/flavomine_family_assignment.small.tsv",
+  "examples/plot_example/expression_counts.small.tsv",
+  "examples/plot_example/sample_metadata.small.tsv"
+]
