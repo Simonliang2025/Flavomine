@@ -65,7 +65,11 @@ def run_cmd(cmd, log_file=None):
 
 
 def infer_prediction_id_column(df):
-    for c in ["protein_id", "query_id", "clean_id", "id", "sequence_id"]:
+    # Current protein output includes both names; legacy tables may have only one.
+    if "query_id" in df and "protein_id" in df:
+        if not df["query_id"].equals(df["protein_id"]):
+            raise ValueError("Conflicting query_id and protein_id in prediction table")
+    for c in ["query_id", "protein_id", "clean_id", "id", "sequence_id"]:
         if c in df.columns:
             return c
 
